@@ -1616,6 +1616,9 @@ namespace Binary
 				this.EditorStatusLabel.Text = Utils.GetStatusString(this.Profile.Count, watch.ElapsedMilliseconds, filename, "Saving");
 				this._edited = false;
 
+				var warning = Utils.GetCarTypeWarning(this.Profile);
+				if (warning != null) MessageBox.Show(warning, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
 			#if !DEBUG
 			}
 			catch (Exception ex)

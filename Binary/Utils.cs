@@ -11,6 +11,7 @@ using Endscript.Profiles;
 using Nikki.Core;
 using Nikki.Reflection.Abstract;
 using Nikki.Reflection.Interface;
+using Nikki.Support.MostWanted.Framework;
 using CoreExtensions.Text;
 using CoreExtensions.Management;
 using System.IO;
@@ -20,6 +21,40 @@ namespace Binary
 {
 	internal static class Utils
 	{
+		/// <summary>
+		/// Text to show after saving a Most Wanted part table with more car types than the game can read by itself,
+		/// when the plugin that reads them is not in the game folder. Null when there is nothing to say.
+		/// </summary>
+		public static string GetCarTypeWarning(BaseProfile profile)
+		{
+			for (int i = 0; i < profile.Count; ++i)
+			{
+
+				if (!(profile[i].Database.GetManager("DBModelParts") is DBModelPartManager manager)) continue;
+				if (!manager.IsFolded) continue;
+
+				foreach (var folder in new[] { "scripts", String.Empty })
+				{
+
+					var path = Path.Combine(profile.Directory, folder, "NFSMWStableExtension.asi");
+					if (!File.Exists(path)) continue;
+
+					// Older versions of the plugin do not have the name of the marker parts in them.
+					var marker = Encoding.ASCII.GetBytes(DBModelPartManager.FoldedMarker);
+					if (File.ReadAllBytes(path).AsSpan().IndexOf(marker) >= 0) return null;
+
+				}
+
+				return $"The part table was saved with {manager.Count} car types. The game itself reads " +
+					$"{DBModelPartManager.MaxCarTypes} at most, and the game folder has no version of NFSMW Stable " +
+					$"Extension that reads more. Without it, cars after the first {DBModelPartManager.UnfoldedCarTypes} " +
+					"car types have no parts in the game.";
+
+			}
+
+			return null;
+		}
+
         public static IReflective GetReflective(string path, string separator, BaseProfile profile)
 		{
 			var splits = path.Split(separator);
