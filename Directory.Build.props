@@ -1,0 +1,8 @@
+<Project>
+
+  <!-- The modules ask for .NET 6. Build them for the same framework as Binary itself, without a change in each of them. -->
+  <PropertyGroup>
+    <BeforeTargetFrameworkInferenceTargets>$(MSBuildThisFileDirectory)Directory.TargetFramework.targets</BeforeTargetFrameworkInferenceTargets>
+  </PropertyGroup>
+
+</Project>

@@ -5,6 +5,15 @@
 Binary is a tool for editing Black Box Need for Speed games binary files, powered by [Nikki](https://github.com/SpeedReflect/Nikki "Nikki") and [Endscript](https://github.com/SpeedReflect/Endscript "Endscript").
 
 
+## このフォークについて
+- Most Wantedの部品表に255を超える車種を入れられるようにしています
+  - 255車種以下のときは今までと全く同じファイルになります
+  - 超えたときは先頭の240車種はそのままで、残りは`MORE_CAR_TYPES`という1つの車種にまとめて保存するので、元のBinaryでも開いて保存できます
+  - まとめた車種の部品をゲームで読むにはNFSMW Stable Extensionが必要です。ゲームフォルダにない場合は保存したあとに警告が出ます
+- 値がファイルの形式に収まらないときはエラーで保存を止めます（今までは黙って切り捨てられて部品表が壊れていました）
+- 大きな部品表を保存したときに、たまに別の部品の属性が入ってしまう問題を修正
+- .NET Core 3.1以降で動きます
+
 ## Features
 - UI to edit collection data of databases built using Nikki & Endscript libraries.
 - Ability to use various commands, create and restore backups, import and export collections.

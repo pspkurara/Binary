@@ -271,6 +271,9 @@ namespace Binary
 
 				var errors = profile.Save();
 
+				var warning = Utils.GetCarTypeWarning(profile);
+				if (warning != null) MessageBox.Show(warning, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
 				if (errors.Length > 0)
 				{
 

@@ -222,6 +222,10 @@ namespace Binary
 			watch.Stop();
 
 			PrintExceptions(exceptions);
+
+			var warning = Utils.GetCarTypeWarning(m_profile);
+			if (warning != null) Console.WriteLine($"Warning: {warning}");
+
 			Console.WriteLine($"Complete in {watch.Elapsed.TotalSeconds} seconds.");
 		}
     }
